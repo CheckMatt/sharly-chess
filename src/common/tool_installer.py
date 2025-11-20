@@ -408,6 +408,12 @@ class PapiConverterInstaller(ExecutableInstaller):
                     executable_filename='papi-converter',
                     archive_filename='papi-converter-mac.tar.gz',
                 )
+            case 'Linux':
+                return SystemHandler(
+                    executable_dir='papi-converter-linux',
+                    executable_filename='papi-converter',
+                    archive_filename='papi-converter-linux.tar.gz',
+                )
             case _:
                 raise OSError(
                     f'{self._name} is not available for the current system: {system}'
@@ -419,7 +425,7 @@ class PapiConverterInstaller(ExecutableInstaller):
 
     @property
     def _version(self) -> Version:
-        return Version('1.1.9')
+        return Version('1.2.0')
 
     def install(self) -> bool:
         archive_filename = self.system_handler.archive_filename
